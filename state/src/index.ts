@@ -594,3 +594,6 @@ export {
 } from './lib/motivation-server-state';
 export { DeleteAppraiser, FetchAppraisers, SaveAppraiser } from './lib/appraisers.actions';
 export { AppraisersState } from './lib/appraisers.state';
+
+export { DeleteBankAccount, FetchBankAccounts, SaveBankAccount } from './lib/bank-accounts.actions';
+export { BankAccountsState } from './lib/bank-accounts.state';

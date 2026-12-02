@@ -7,6 +7,7 @@ export { ArbitrationService } from './lib/arbitration.service';
 export { AttachmentService } from './lib/attachment.service';
 export { BankDetailService } from './lib/bankdetail.service';
 export { BankruptcyService } from './lib/bankruptcy.service';
+export { BankAccountsService } from './lib/bank-accounts.service';
 export { BidcodeService } from './lib/bidcode.service';
 export { BiddingService } from './lib/bidding.service';
 export { BidStateService } from './lib/bidstate.service';
