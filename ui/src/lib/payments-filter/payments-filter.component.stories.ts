@@ -1,4 +1,3 @@
-import { provideAnimations } from '@angular/platform-browser/animations';
 import {
   BetweenType,
   PaymentsFilter,
@@ -6,7 +5,6 @@ import {
   type Label,
 } from '@sotbi/models';
 import type { Meta, StoryObj } from '@storybook/angular';
-import { applicationConfig } from '@storybook/angular';
 import { fn } from 'storybook/test';
 
 import { PaymentsFilterComponent } from './payments-filter.component';
@@ -157,11 +155,6 @@ const meta: Meta<PaymentsFilterComponent> = {
   title: 'PaymentsFilter',
   component: PaymentsFilterComponent,
   tags: ['autodocs'],
-  decorators: [
-    applicationConfig({
-      providers: [provideAnimations()],
-    }),
-  ],
   args: {
     labels: mockLabels,
     actuals: mockActuals,

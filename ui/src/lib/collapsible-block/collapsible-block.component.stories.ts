@@ -1,6 +1,4 @@
-import { provideAnimations } from '@angular/platform-browser/animations';
 import type { Meta, StoryObj } from '@storybook/angular';
-import { applicationConfig } from '@storybook/angular';
 
 import {
   CollapsibleBlockComponent,
@@ -11,11 +9,6 @@ const meta: Meta<CollapsibleBlockComponent> = {
   title: 'CollapsibleBlock',
   component: CollapsibleBlockComponent,
   tags: ['autodocs'],
-  decorators: [
-    applicationConfig({
-      providers: [provideAnimations()],
-    }),
-  ],
 };
 
 export default meta;

@@ -1,11 +1,6 @@
 import { Component, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { provideAnimations } from '@angular/platform-browser/animations';
-import {
-  applicationConfig,
-  type Meta,
-  type StoryObj,
-} from '@storybook/angular';
+import { type Meta, type StoryObj } from '@storybook/angular';
 import { SidePanelFrameComponent } from './side-panel-frame';
 import type { SidePanelSize } from './side-panel-config';
 
@@ -103,7 +98,6 @@ class PanelExampleComponent {
 const meta: Meta<PanelExampleComponent> = {
   component: PanelExampleComponent,
   title: 'Side Panel/Interaction',
-  decorators: [applicationConfig({ providers: [provideAnimations()] })],
   args: { size: 'md', readOnly: false, failSave: false },
 };
 export default meta;

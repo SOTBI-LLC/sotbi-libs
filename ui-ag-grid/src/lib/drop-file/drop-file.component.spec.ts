@@ -1,6 +1,5 @@
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { EMPTY, of } from 'rxjs';
 import type { DropFileParams } from './drop-file.component';
 import { DropFileComponent } from './drop-file.component';
@@ -8,7 +7,7 @@ import { DropFileComponent } from './drop-file.component';
 describe('DropFileComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection(), provideNoopAnimations()],
+      providers: [provideZonelessChangeDetection()],
     });
   });
 

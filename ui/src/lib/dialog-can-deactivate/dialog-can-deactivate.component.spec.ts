@@ -1,6 +1,5 @@
 import { ApplicationRef } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SidePanelService } from '../side-panel/side-panel.service';
 import {
   DialogCanDeactivateComponent,
@@ -16,10 +15,6 @@ const choose = (label: string): void => {
 };
 
 describe('Unsaved page confirmation', () => {
-  beforeEach(() =>
-    TestBed.configureTestingModule({ providers: [provideNoopAnimations()] }),
-  );
-
   it.each([
     ['Сохранить', DialogCanDeactivateActionType.SAVE],
     ['Не сохранять', DialogCanDeactivateActionType.CANCEL],

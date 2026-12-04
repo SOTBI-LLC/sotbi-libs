@@ -3,7 +3,6 @@ import {
   type Meta,
   type StoryObj,
 } from '@storybook/angular';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { SIDE_PANEL_DATA } from '../side-panel/side-panel-config';
 import { SidePanelRef } from '../side-panel/side-panel-ref';
 import { DialogCanDeactivateComponent } from './dialog-can-deactivate.component';
@@ -14,7 +13,6 @@ const meta: Meta<DialogCanDeactivateComponent> = {
   decorators: [
     applicationConfig({
       providers: [
-        provideAnimations(),
         { provide: SIDE_PANEL_DATA, useValue: { canBeSaved: true } },
         { provide: SidePanelRef, useFactory: () => new SidePanelRef() },
       ],

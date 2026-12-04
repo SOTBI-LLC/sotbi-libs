@@ -1,7 +1,6 @@
 import { Dialog } from '@angular/cdk/dialog';
 import { Component, PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SidePanelFrameComponent } from './side-panel-frame';
 
 @Component({
@@ -26,10 +25,7 @@ class CalendarPopup {}
 describe('Side panel interaction', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
-      providers: [
-        provideNoopAnimations(),
-        { provide: PLATFORM_ID, useValue: 'browser' },
-      ],
+      providers: [{ provide: PLATFORM_ID, useValue: 'browser' }],
     }),
   );
   it('returns focus to an available action when a declarative panel trigger disappears', async () => {

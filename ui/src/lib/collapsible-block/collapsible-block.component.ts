@@ -1,10 +1,3 @@
-import {
-  animate,
-  state,
-  style,
-  transition,
-  trigger,
-} from '@angular/animations';
 import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -34,19 +27,6 @@ export class CollapsibleBlockModel {
   imports: [CommonModule],
   templateUrl: './collapsible-block.component.html',
   styleUrls: ['./collapsible-block.component.scss'],
-  animations: [
-    trigger('visible', [
-      state('false', style({ height: 0, display: 'none', opacity: 0 })),
-      transition('false => true', [
-        animate('0s ease-out', style({ height: '*', display: '*' })),
-        animate('0s ease-out', style({ opacity: '*' })),
-      ]),
-      transition('true => false', [
-        style({ height: '*', display: '*', opacity: '*' }),
-        animate('0s ease-in'),
-      ]),
-    ]),
-  ],
 })
 export class CollapsibleBlockComponent {
   public readonly isChanged = input<boolean>(false);

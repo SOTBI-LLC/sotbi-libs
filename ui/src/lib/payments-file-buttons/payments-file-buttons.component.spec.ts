@@ -1,7 +1,6 @@
 import { LoadingButtonState } from '../loading-button/loading-button.component';
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 
 import { PaymentsFileButtonsComponent } from './payments-file-buttons.component';
 
@@ -26,7 +25,7 @@ const setInputFiles = (input: HTMLInputElement, files: File[]): void => {
 describe('PaymentsFileButtonsComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection(), provideNoopAnimations()],
+      providers: [provideZonelessChangeDetection()],
     });
   });
 

@@ -7,7 +7,6 @@ import { Component } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { Router, provideRouter } from '@angular/router';
 import {
   countWithChildren,
@@ -200,7 +199,7 @@ const createFixture = async (
 ): Promise<ComponentFixture<LeftNavBarComponent>> => {
   await TestBed.configureTestingModule({
     imports: [LeftNavBarComponent],
-    providers: [provideNoopAnimations(), provideRouter(routes)],
+    providers: [provideRouter(routes)],
   }).compileComponents();
 
   const fixture = TestBed.createComponent(LeftNavBarComponent);

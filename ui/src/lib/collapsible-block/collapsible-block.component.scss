@@ -13,6 +13,9 @@
       padding: 5px;
       display: flex;
       flex-direction: column;
+      &[hidden] {
+        display: none;
+      }
       &__position {
         margin-top: 24px;
         display: flex;
