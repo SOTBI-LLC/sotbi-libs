@@ -143,6 +143,7 @@ export {
 
 // Insurance models
 export { Bankruptcy } from './lib/bankruptcy';
+export { BankAccount, BankAccountDetails } from './lib/bankruptcy-bank-account';
 export {
   EgrnAttachment,
   EgrnAttachmentType,
