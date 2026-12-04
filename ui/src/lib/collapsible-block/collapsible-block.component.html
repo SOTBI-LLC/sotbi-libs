@@ -70,7 +70,7 @@
     </span>
   </button>
   <div
-    [@visible]="_block().visible"
+    [hidden]="!_block().visible"
     [ngClass]="{ 'edit-background': _block().editMode }"
     class="collapseable-block__content"
   >

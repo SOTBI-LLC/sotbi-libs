@@ -1,6 +1,5 @@
 import { ApplicationRef, Component, inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { SIDE_PANEL_DATA } from './side-panel-config';
 import { SidePanelRef } from './side-panel-ref';
 import { SidePanelFrameComponent } from './side-panel-frame';
@@ -20,9 +19,6 @@ class ExamplePanel {
 }
 
 describe('Programmatic panel opening', () => {
-  beforeEach(() =>
-    TestBed.configureTestingModule({ providers: [provideNoopAnimations()] }),
-  );
   it('provides data and disposes the view after returning its result', async () => {
     const service = TestBed.inject(SidePanelService);
     const panel = service.open<ExamplePanel, string, string>(ExamplePanel, {
@@ -42,7 +38,6 @@ describe('Programmatic panel opening', () => {
 });
 
 it('returns focus to a visible action if the original trigger disappears', async () => {
-  TestBed.configureTestingModule({ providers: [provideNoopAnimations()] });
   const trigger = document.createElement('button');
   const fallback = document.createElement('button');
   fallback.textContent = 'Открыть другой проект';

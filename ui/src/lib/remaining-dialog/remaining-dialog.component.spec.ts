@@ -3,7 +3,6 @@ import ru from '@angular/common/locales/ru';
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SidePanelService } from '../side-panel/side-panel.service';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import type { Remaining } from '@sotbi/models';
 import { Subject } from 'rxjs';
 import type { RemainingDialogData } from './remaining-dialog.component';
@@ -46,7 +45,7 @@ describe('RemainingDialogComponent', () => {
     (globalThis as unknown as { ResizeObserver: unknown }).ResizeObserver =
       resizeObserverStub;
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection(), provideNoopAnimations()],
+      providers: [provideZonelessChangeDetection()],
     });
   });
 

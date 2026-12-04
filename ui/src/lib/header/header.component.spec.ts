@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 import type { ComponentFixture } from '@angular/core/testing';
 import { TestBed } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import { Router, provideRouter } from '@angular/router';
 
 import {
@@ -106,7 +105,7 @@ describe('HeaderComponent', () => {
   ): Promise<void> => {
     await TestBed.configureTestingModule({
       imports: [HeaderHostComponent],
-      providers: [provideNoopAnimations(), provideRouter(routes)],
+      providers: [provideRouter(routes)],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HeaderHostComponent);
@@ -280,7 +279,7 @@ describe('HeaderComponent search', () => {
   ): Promise<void> => {
     await TestBed.configureTestingModule({
       imports: [HeaderHostComponent],
-      providers: [provideNoopAnimations(), provideRouter(routes)],
+      providers: [provideRouter(routes)],
     }).compileComponents();
 
     fixture = TestBed.createComponent(HeaderHostComponent);

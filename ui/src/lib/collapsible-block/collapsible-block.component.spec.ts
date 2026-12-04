@@ -1,3 +1,5 @@
+import { Component } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { FormControl, FormGroup } from '@angular/forms';
 import {
   CollapsibleBlockComponent,
@@ -19,7 +21,44 @@ const mockCurrentlyEditedBlock: CollapsibleBlockModel = {
   editMode: true,
 };
 
+@Component({
+  imports: [CollapsibleBlockComponent],
+  template: `
+    <app-collapsible-block [block]="block" [canBeEdited]="false">
+      <input aria-label="Block content" />
+    </app-collapsible-block>
+  `,
+})
+class CollapsibleBlockHost {
+  public readonly block = mockCollapsibleBlock;
+}
+
 describe('CollapsibleBlockComponent', () => {
+  it('preserves projected form content when collapsed and reopened', async () => {
+    const fixture = TestBed.createComponent(CollapsibleBlockHost);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const toggle = root.querySelector<HTMLButtonElement>(
+      '.btn-section-toggle',
+    )!;
+    const content = root.querySelector<HTMLElement>(
+      '.collapseable-block__content',
+    )!;
+    const input = content.querySelector('input')!;
+    input.value = 'Unsaved value';
+    expect(content.hidden).toBe(false);
+
+    toggle.click();
+    await fixture.whenStable();
+    expect(content.hidden).toBe(true);
+
+    toggle.click();
+    await fixture.whenStable();
+    expect(content.hidden).toBe(false);
+    expect(content.querySelector('input')).toBe(input);
+    expect(input.value).toBe('Unsaved value');
+  });
+
   describe('Component Creation', () => {
     it('should be created', () => {
       // This is the basic component creation test
@@ -80,20 +119,6 @@ describe('CollapsibleBlockComponent', () => {
       it('should have selector defined', () => {
         // Test that component selector is properly configured
         expect('app-collapsible-block').toBeDefined();
-      });
-
-      it('should have animation triggers', () => {
-        // Test that animation configuration exists
-        const expectedAnimationStates = ['false', 'true'];
-        const expectedTransitions = ['false => true', 'true => false'];
-
-        expectedAnimationStates.forEach((state) => {
-          expect(state).toBeDefined();
-        });
-
-        expectedTransitions.forEach((transition) => {
-          expect(transition).toBeDefined();
-        });
       });
     });
 
@@ -412,27 +437,6 @@ describe('CollapsibleBlockComponent', () => {
           expect(safeBlockComparison(mockCollapsibleBlock, null, 'id')).toBe(
             false,
           );
-        });
-      });
-
-      describe('Animation State Logic', () => {
-        it('should determine animation states', () => {
-          const getAnimationState = (visible: boolean) =>
-            visible ? 'true' : 'false';
-
-          expect(getAnimationState(true)).toBe('true');
-          expect(getAnimationState(false)).toBe('false');
-        });
-
-        it('should handle animation transitions', () => {
-          const getTransition = (fromVisible: boolean, toVisible: boolean) => {
-            return `${fromVisible} => ${toVisible}`;
-          };
-
-          expect(getTransition(false, true)).toBe('false => true');
-          expect(getTransition(true, false)).toBe('true => false');
-          expect(getTransition(true, true)).toBe('true => true');
-          expect(getTransition(false, false)).toBe('false => false');
         });
       });
     });

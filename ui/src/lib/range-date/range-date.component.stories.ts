@@ -1,5 +1,4 @@
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
-import { applicationConfig, type Meta, type StoryObj } from '@storybook/angular';
+import type { Meta, StoryObj } from '@storybook/angular';
 
 import { RangeDateComponent } from './range-date.component';
 
@@ -7,11 +6,6 @@ const meta: Meta<RangeDateComponent> = {
   title: 'RangeDate',
   component: RangeDateComponent,
   tags: ['autodocs'],
-  decorators: [
-    applicationConfig({
-      providers: [provideNoopAnimations()],
-    }),
-  ],
 };
 
 export default meta;

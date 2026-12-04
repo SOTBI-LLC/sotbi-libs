@@ -3,7 +3,6 @@ import ru from '@angular/common/locales/ru';
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { SidePanelService } from '../side-panel/side-panel.service';
-import { provideNoopAnimations } from '@angular/platform-browser/animations';
 import type { AttachmentHistory } from '@sotbi/models';
 import { EMPTY, Subject } from 'rxjs';
 import type { DialogHistoryDataModel } from './dialog-history.component';
@@ -24,7 +23,7 @@ describe('DialogHistoryComponent', () => {
   beforeEach(() => {
     registerLocaleData(ru);
     TestBed.configureTestingModule({
-      providers: [provideZonelessChangeDetection(), provideNoopAnimations()],
+      providers: [provideZonelessChangeDetection()],
     });
   });
 
