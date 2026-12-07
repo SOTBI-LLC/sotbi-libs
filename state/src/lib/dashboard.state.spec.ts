@@ -79,17 +79,24 @@ describe('DashboardState', () => {
     const filtersUrl =
       '/api/v2/cost/dashboard/filters?start=2026-10-01&end=2026-10-31';
 
-    store.dispatch(new LoadDashboardPanelOptions(1, query));
+    const load = new LoadDashboardPanelOptions(1, query);
+    store.dispatch(load);
     const first = http.expectOne(filtersUrl);
     store.dispatch(new LoadDashboardPanelOptions(2, query));
     const second = http.expectOne(filtersUrl);
     expect(first.cancelled).toBe(false);
 
+    store.dispatch(load);
+    const repeated = http.expectOne(filtersUrl);
+    expect(first.cancelled).toBe(true);
+    expect(repeated.cancelled).toBe(false);
+    expect(second.cancelled).toBe(false);
+
     store.dispatch(
       new LoadDashboardPanelOptions(1, { ...query, rpg_user_id: 9100 }),
     );
     const updated = http.expectOne(`${filtersUrl}&rpg_user_id=9100`);
-    expect(first.cancelled).toBe(true);
+    expect(repeated.cancelled).toBe(true);
     expect(second.cancelled).toBe(false);
 
     second.flush({ rpg_contexts: [] });

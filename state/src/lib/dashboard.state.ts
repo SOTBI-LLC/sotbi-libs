@@ -2,20 +2,19 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import {
   Action,
-  Actions,
   createSelector,
-  ofActionDispatched,
   Selector,
   State,
   type StateContext,
 } from '@ngxs/store';
 import {
   catchError,
-  filter,
+  finalize,
   forkJoin,
   map,
   type Observable,
   of,
+  Subject,
   switchMap,
   takeUntil,
   tap,
@@ -60,7 +59,7 @@ const loading = { state: 'loading' } as const;
 @Injectable()
 export class DashboardState {
   private readonly api = inject(DashboardApi);
-  private readonly actions = inject(Actions);
+  private readonly panelRequests = new Map<number, Subject<void>>();
 
   @Selector()
   public static page(state: DashboardStateModel) {
@@ -102,21 +101,26 @@ export class DashboardState {
   @Action(LoadDashboardPanelOptions)
   public loadPanelOptions(
     ctx: StateContext<DashboardStateModel>,
-    action: LoadDashboardPanelOptions,
+    { panelId, query }: LoadDashboardPanelOptions,
   ) {
-    const { panelId, query } = action;
-    const nextPanelAction = this.actions.pipe(
-      ofActionDispatched(LoadDashboardPanelOptions, ClearDashboardPanelOptions),
-      // With route-provided state, Actions can still emit the dispatch being handled here.
-      filter((next) => next !== action && next.panelId === panelId),
-    );
+    // Each handler invocation owns its cancellation signal, even when an action object is reused.
+    const cancel = new Subject<void>();
+    const previous = this.panelRequests.get(panelId);
+    this.panelRequests.set(panelId, cancel);
+    previous?.next();
+
     return dashboardRequest(query ? this.api.filters(query) : undefined).pipe(
-      takeUntil(nextPanelAction),
+      takeUntil(cancel),
       tap((options) =>
         ctx.patchState({
           panelOptions: { ...ctx.getState().panelOptions, [panelId]: options },
         }),
       ),
+      finalize(() => {
+        if (this.panelRequests.get(panelId) === cancel) {
+          this.panelRequests.delete(panelId);
+        }
+      }),
     );
   }
 
@@ -125,6 +129,7 @@ export class DashboardState {
     ctx: StateContext<DashboardStateModel>,
     { panelId }: ClearDashboardPanelOptions,
   ) {
+    this.panelRequests.get(panelId)?.next();
     const panelOptions = { ...ctx.getState().panelOptions };
     delete panelOptions[panelId];
     ctx.patchState({ panelOptions });
