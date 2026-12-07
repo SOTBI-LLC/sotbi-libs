@@ -1,5 +1,5 @@
 import { HttpContext } from '@angular/common/http';
-import { KEEP_FORBIDDEN_CONTEXT } from './forbidden-context';
+import { KEEP_FORBIDDEN_CONTEXT } from '@sotbi/data-access';
 import { Location } from '@angular/common';
 import type { HttpHandler } from '@angular/common/http';
 import {
@@ -210,9 +210,14 @@ describe('AuthInterceptor', () => {
         scores: [{ criterionId: 'criterion-1', value: 4 }],
       };
       const idempotencyKey = '018f0f5c-95f0-7c6a-a634-8f50ee293a68';
-      const request = new HttpRequest('POST', '/api/motivation/sheets/1/save', body, {
-        headers: new HttpHeaders({ 'Idempotency-Key': idempotencyKey }),
-      });
+      const request = new HttpRequest(
+        'POST',
+        '/api/motivation/sheets/1/save',
+        body,
+        {
+          headers: new HttpHeaders({ 'Idempotency-Key': idempotencyKey }),
+        },
+      );
       const errorResponse = new HttpErrorResponse({ status: 401 });
       const handledRequests: HttpRequest<unknown>[] = [];
 
@@ -239,7 +244,9 @@ describe('AuthInterceptor', () => {
 
           expect(replayed.body).toEqual(body);
           expect(replayed.headers.get('Idempotency-Key')).toBe(idempotencyKey);
-          expect(replayed.headers.get('Authorization')).toBe(`Bearer ${mockNewToken}`);
+          expect(replayed.headers.get('Authorization')).toBe(
+            `Bearer ${mockNewToken}`,
+          );
           done();
         },
         error: done.fail,
@@ -263,16 +270,29 @@ describe('AuthInterceptor', () => {
     });
 
     it('preserves URL on opt-in 403 while retaining Authorization and the HTTP error', () => {
-      const request = new HttpRequest('GET', '/api/v2/cost/dashboard/overview', {
-        context: new HttpContext().set(KEEP_FORBIDDEN_CONTEXT, true),
+      const request = new HttpRequest(
+        'GET',
+        '/api/v2/cost/dashboard/overview',
+        {
+          context: new HttpContext().set(KEEP_FORBIDDEN_CONTEXT, true),
+        },
+      );
+      const response = new HttpErrorResponse({
+        status: 403,
+        statusText: 'Forbidden',
       });
-      const response = new HttpErrorResponse({status:403,statusText:'Forbidden'});
       httpHandler.handle.mockReturnValue(throwError(() => response));
       let received: unknown;
-      interceptor.intercept(request,httpHandler).subscribe({error: error => {received=error;}});
+      interceptor.intercept(request, httpHandler).subscribe({
+        error: (error) => {
+          received = error;
+        },
+      });
       expect(received).toBe(response);
       expect(location.back).not.toHaveBeenCalled();
-      expect(httpHandler.handle.mock.calls[0][0].headers.get('Authorization')).toBe(`Bearer ${mockToken}`);
+      expect(
+        httpHandler.handle.mock.calls[0][0].headers.get('Authorization'),
+      ).toBe(`Bearer ${mockToken}`);
     });
 
     it('should rethrow non-401/403 errors', () => {

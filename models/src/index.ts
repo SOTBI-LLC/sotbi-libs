@@ -356,4 +356,9 @@ export {
   UpdateCriterionRequest,
   Uuid,
 } from './lib/motivation';
-export { CatalogAppraiser, SaveAppraiserRequest } from './lib/catalog-appraiser';
+export {
+  CatalogAppraiser,
+  SaveAppraiserRequest,
+} from './lib/catalog-appraiser';
+export type * from './lib/costs-dashboard';
+export type { DashboardQuery } from './lib/costs-dashboard-query';

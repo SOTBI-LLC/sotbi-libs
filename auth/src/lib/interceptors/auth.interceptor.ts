@@ -9,13 +9,12 @@ import type {
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
-import { NOTIFICATION } from '@sotbi/data-access';
+import { KEEP_FORBIDDEN_CONTEXT, NOTIFICATION } from '@sotbi/data-access';
 import type { Observable } from 'rxjs';
 import { BehaviorSubject, throwError } from 'rxjs';
 import { catchError, filter, finalize, switchMap, take } from 'rxjs/operators';
 import { RefreshToken } from '../store/auth.actions';
 import { AuthState } from '../store/auth.state';
-import { KEEP_FORBIDDEN_CONTEXT } from './forbidden-context';
 
 @Injectable({
   providedIn: 'root',
