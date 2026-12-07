@@ -592,8 +592,25 @@ export {
   MotivationServerState,
   ServerResource,
 } from './lib/motivation-server-state';
-export { DeleteAppraiser, FetchAppraisers, SaveAppraiser } from './lib/appraisers.actions';
+export {
+  DeleteAppraiser,
+  FetchAppraisers,
+  SaveAppraiser,
+} from './lib/appraisers.actions';
 export { AppraisersState } from './lib/appraisers.state';
 
-export { DeleteBankAccount, FetchBankAccounts, SaveBankAccount } from './lib/bank-accounts.actions';
+export {
+  DeleteBankAccount,
+  FetchBankAccounts,
+  SaveBankAccount,
+} from './lib/bank-accounts.actions';
 export { BankAccountsState } from './lib/bank-accounts.state';
+export {
+  ClearDashboardPanelOptions,
+  LoadDashboardGroup,
+  LoadDashboardPage,
+  LoadDashboardPanelOptions,
+  type DashboardPageRequest,
+  type DashboardView,
+} from './lib/dashboard.actions';
+export { DashboardState } from './lib/dashboard.state';

@@ -45,9 +45,7 @@ export { MarketplaceService } from './lib/marketpalce.service';
 export { MessageEfrsbAttachmentService } from './lib/message-attachment.service';
 export { MessageTypeService } from './lib/message-type.service';
 export { MessageService } from './lib/message.service';
-export {
-  MotivationApiService,
-} from './lib/motivation.service';
+export { MotivationApiService } from './lib/motivation.service';
 export {
   createMotivationCommand,
   createMotivationCommandKey,
@@ -88,3 +86,5 @@ export { UsergroupService } from './lib/usergroup.service';
 export { WeekService } from './lib/week.service';
 export { WorkCategoryService } from './lib/work-category.service';
 export { AppraiserService } from './lib/appraiser.service';
+export { DashboardApi } from './lib/costs-dashboard.service';
+export { KEEP_FORBIDDEN_CONTEXT } from './lib/forbidden-context';

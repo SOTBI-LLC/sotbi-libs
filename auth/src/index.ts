@@ -1,7 +1,7 @@
 import { HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AuthInterceptor } from './lib/interceptors/auth.interceptor';
 
-export { KEEP_FORBIDDEN_CONTEXT } from './lib/interceptors/forbidden-context';
+export { KEEP_FORBIDDEN_CONTEXT } from '@sotbi/data-access';
 export { AuthService } from './lib/auth.service';
 export {
   CanComponentDeactivate,
