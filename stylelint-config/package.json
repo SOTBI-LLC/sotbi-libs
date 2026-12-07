@@ -1,6 +1,6 @@
 {
   "name": "@sotbi/stylelint-config",
-  "version": "0.3.6",
+  "version": "0.4.0",
   "description": "Общие строгие правила Stylelint для Tailwind и Angular в Sotbi",
   "type": "module",
   "exports": {
