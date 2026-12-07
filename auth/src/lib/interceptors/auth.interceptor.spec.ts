@@ -13,9 +13,15 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Store } from '@ngxs/store';
 import { of, throwError } from 'rxjs';
+import { KEEP_FORBIDDEN_CONTEXT as AUTH_KEEP_FORBIDDEN_CONTEXT } from '../../index';
 import { RefreshToken } from '../store/auth.actions';
 import { AuthState } from '../store/auth.state';
 import { AuthInterceptor } from './auth.interceptor';
+
+it('shares the forbidden context token through the auth and data-access public APIs', () => {
+  expect(AUTH_KEEP_FORBIDDEN_CONTEXT).toBe(KEEP_FORBIDDEN_CONTEXT);
+  expect(new HttpContext().get(AUTH_KEEP_FORBIDDEN_CONTEXT)).toBe(false);
+});
 
 describe('AuthInterceptor', () => {
   let interceptor: AuthInterceptor;
