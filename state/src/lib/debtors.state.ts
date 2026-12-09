@@ -293,15 +293,13 @@ export class DebtorsState {
   @Action(FetchDebtorChoices, { cancelUncompleted: true })
   public fetchChoices({ patchState }: StateContext<DebtorStateModel>) {
     patchState({ choices: new Map() });
-    return this.debtorSrv
-      .getDebtorsShort()
-      .pipe(
-        tap((debtors) =>
-          patchState({
-            choices: new Map(debtors.map(({ id, name }) => [id, name])),
-          }),
-        ),
-      );
+    return this.debtorSrv.getDebtorsShort().pipe(
+      tap((debtors) =>
+        patchState({
+          choices: new Map(debtors.map(({ id, name }) => [id, name])),
+        }),
+      ),
+    );
   }
 
   @Action(FetchDebtorsPage, { cancelUncompleted: true })
