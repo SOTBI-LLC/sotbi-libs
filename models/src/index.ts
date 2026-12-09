@@ -405,3 +405,9 @@ export type {
   DashboardWorkType,
 } from './lib/costs-dashboard';
 export type { DashboardQuery } from './lib/costs-dashboard-query';
+export type {
+  AccessAssignment,
+  AccessEmployee,
+  AccessLevel,
+  DebtorActions,
+} from './lib/debtor-access';

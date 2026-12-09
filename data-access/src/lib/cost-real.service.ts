@@ -9,7 +9,7 @@ import type {
   ResponseCostMonitoring,
 } from '@sotbi/models';
 import { removeID } from '@sotbi/utils';
-import type { Observable } from 'rxjs';
+import { map, type Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -48,11 +48,46 @@ export class CostRealService {
    * пользователей за указанный период.
    */
   public getSubordinatesCosts(filter: CostRealFilter): Observable<CostReal[]> {
+    return this.getSubordinatesCostsReport(filter).pipe(
+      map(({ items }) => items),
+    );
+  }
+
+  public getSubordinatesCostsReport(
+    filter: CostRealFilter,
+    filterModel?: string,
+  ): Observable<{ items: CostReal[]; totalMinutes: number | null }> {
     const { start, end } = filter.period;
-    let params = new HttpParams();
-    params = params.set('start', formatDate(start, 'yyyy-MM-dd', 'ru-RU'));
-    params = params.set('end', formatDate(end, 'yyyy-MM-dd', 'ru-RU'));
-    return this.http.get<CostReal[]>('/api/v1/costs/slave', { params });
+    let params = new HttpParams()
+      .set('start', formatDate(start, 'yyyy-MM-dd', 'ru-RU'))
+      .set('end', formatDate(end, 'yyyy-MM-dd', 'ru-RU'));
+    if (filter.users?.length)
+      params = params.set('users', Array.from(filter.users).join(','));
+    if (filterModel) {
+      params = params.set('filterModel', filterModel);
+    } else if (filter.debtors?.length) {
+      params = params.set(
+        'filterModel',
+        JSON.stringify({
+          debtor_id: {
+            filterType: 'set',
+            values: Array.from(filter.debtors, String),
+          },
+        }),
+      );
+    }
+
+    return this.http
+      .get<CostReal[]>('/api/v1/costs/slave', { params, observe: 'response' })
+      .pipe(
+        map(({ body, headers }) => {
+          const total = headers.get('X-Report-Total-Minutes');
+          return {
+            items: body ?? [],
+            totalMinutes: total === null ? null : Number(total),
+          };
+        }),
+      );
   }
 
   /**

@@ -30,6 +30,7 @@ import {
   ClearSelectedDebtor,
   DeleteDebtorItem,
   DeleteDebtorPolicy,
+  FetchDebtorChoices,
   FetchDebtors,
   FetchDebtorsPage,
   FetchProjectsAndDebtors,
@@ -64,6 +65,7 @@ export class UniqueDebtorINNValidator implements AsyncValidator {
 export class DebtorStateModel {
   public debtors: DebtorsList[] = [];
   public selected: Debtor | null = null;
+  public choices: itemMap = new Map();
   public count = 0;
   public loading = false;
   public projectsAndDebtors: Debtor[] = [];
@@ -78,6 +80,7 @@ export class DebtorStateModel {
   defaults: {
     debtors: [],
     selected: null,
+    choices: new Map(),
     count: 0,
     loading: false,
     projectsAndDebtors: [],
@@ -228,12 +231,13 @@ export class DebtorsState {
   }
 
   @Action(FetchProjectsAndDebtors, { cancelUncompleted: false })
-  public fetchProjectsAndDebtors({
-    getState,
-    patchState,
-  }: StateContext<DebtorStateModel>) {
+  public fetchProjectsAndDebtors(
+    { getState, patchState }: StateContext<DebtorStateModel>,
+    { refresh }: FetchProjectsAndDebtors,
+  ) {
     const state = getState();
-    if (!state.loading && state.projectsAndDebtors.length === 0) {
+    if (refresh) patchState({ projectsAndDebtors: [] });
+    if (refresh || (!state.loading && state.projectsAndDebtors.length === 0)) {
       patchState({ loading: true });
       return this.debtorSrv.getListAsProject().pipe(
         tap((res) => {
@@ -252,13 +256,13 @@ export class DebtorsState {
   }
 
   @Action(FetchDebtors, { cancelUncompleted: false })
-  public fetchItems({
-    getState,
-    setState,
-    patchState,
-  }: StateContext<DebtorStateModel>) {
+  public fetchItems(
+    { getState, patchState }: StateContext<DebtorStateModel>,
+    { refresh }: FetchDebtors,
+  ) {
     const state = getState();
-    if (!state.loading && !state.debtors.length) {
+    if (refresh) patchState({ debtors: [], count: 0, map: new Map() });
+    if (refresh || (!state.loading && !state.debtors.length)) {
       patchState({ loading: true });
       return this.debtorSrv
         .getAllWithParams(new HttpParams().set('limit', '-1'))
@@ -267,12 +271,7 @@ export class DebtorsState {
             const map = new Map(
               debtors.map((i): [number, string] => [i.id, i.name]),
             );
-            setState({
-              ...state,
-              debtors,
-              count,
-              map,
-            });
+            patchState({ debtors, count, map });
           }),
           catchError((err) => {
             console.error(err.message);
@@ -284,6 +283,25 @@ export class DebtorsState {
         );
     }
     return;
+  }
+
+  @Selector()
+  public static getChoices(state: DebtorStateModel): itemMap {
+    return state.choices;
+  }
+
+  @Action(FetchDebtorChoices, { cancelUncompleted: true })
+  public fetchChoices({ patchState }: StateContext<DebtorStateModel>) {
+    patchState({ choices: new Map() });
+    return this.debtorSrv
+      .getDebtorsShort()
+      .pipe(
+        tap((debtors) =>
+          patchState({
+            choices: new Map(debtors.map(({ id, name }) => [id, name])),
+          }),
+        ),
+      );
   }
 
   @Action(FetchDebtorsPage, { cancelUncompleted: true })
@@ -316,20 +334,21 @@ export class DebtorsState {
 
   @Action(GetDebtor, { cancelUncompleted: true })
   public getItem(
-    { setState, getState, dispatch }: StateContext<DebtorStateModel>,
-    { payload }: GetDebtor,
+    { patchState, getState, dispatch }: StateContext<DebtorStateModel>,
+    { payload, refresh }: GetDebtor,
   ) {
     if (payload === 0) {
       return dispatch(new ClearSelectedDebtor());
     } else {
       const state = getState();
       if (
+        refresh ||
         (!state.loading && !state.selected) ||
         (state.selected && payload !== state.selected.id)
       ) {
         return this.debtorSrv.get(payload).pipe(
           tap((selected) => {
-            setState({ ...state, selected });
+            patchState({ selected });
           }),
           catchError((err) => {
             console.error(err.message);
@@ -397,20 +416,22 @@ export class DebtorsState {
     { payload }: DeleteDebtorItem,
   ) {
     patchState({ loading: true });
-    const state = getState();
     return this.debtorSrv.delete(payload).pipe(
       tap(() => {
+        const state = getState();
+        const debtors = state.debtors.filter(({ id }) => id !== payload);
         patchState({
-          debtors: state.debtors.filter(({ id }) => id !== payload),
+          debtors,
+          map: new Map(debtors.map(({ id, name }) => [id, name])),
           count: Math.max(0, state.count - 1),
-          selected: null,
-          loading: false,
+          selected: state.selected?.id === payload ? null : state.selected,
         });
       }),
       catchError((error) => {
         console.error(error.message);
         return throwError(() => error);
       }),
+      finalize(() => patchState({ loading: false })),
     );
   }
 

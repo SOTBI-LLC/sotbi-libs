@@ -3,10 +3,15 @@ import type { WithId } from '@sotbi/utils';
 
 export class FetchDebtors {
   public static readonly type = '[DEBTORS] Fetch items';
-  // constructor(public payload: { type: string }) {}
+  constructor(public readonly refresh = false) {}
 }
 export class FetchProjectsAndDebtors {
   public static readonly type = '[DEBTORS] Fetch items as projects';
+  constructor(public readonly refresh = false) {}
+}
+
+export class FetchDebtorChoices {
+  public static readonly type = '[DEBTORS] Fetch debtor choices';
 }
 
 export class FetchDebtorsPage {
@@ -16,7 +21,10 @@ export class FetchDebtorsPage {
 
 export class GetDebtor {
   public static readonly type = '[DEBTORS] Get item';
-  constructor(public payload: number) {}
+  constructor(
+    public payload: number,
+    public readonly refresh = false,
+  ) {}
 }
 export class ClearSelectedDebtor {
   public static readonly type = '[DEBTORS] Clear Selected';

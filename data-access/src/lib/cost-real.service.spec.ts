@@ -1,7 +1,13 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, provideHttpClient } from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
+import '@angular/common/locales/global/ru';
 import { provideZonelessChangeDetection } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import type { CostReal } from '@sotbi/models';
+import { firstValueFrom } from 'rxjs';
 import { CostRealService } from './cost-real.service';
 
 describe('CostRealService', () => {
@@ -88,12 +94,14 @@ describe('CostRealService', () => {
       ];
 
       // Create expected data (without debtor, user, work_category)
-      const expectedCosts = JSON.parse(JSON.stringify(costsToUpdate)).map((el: any) => {
-        delete el.debtor;
-        delete el.user;
-        delete el.work_category;
-        return el;
-      });
+      const expectedCosts = JSON.parse(JSON.stringify(costsToUpdate)).map(
+        (el: any) => {
+          delete el.debtor;
+          delete el.user;
+          delete el.work_category;
+          return el;
+        },
+      );
 
       // Verify all objects are transformed
       expectedCosts.forEach((cost: any) => {
@@ -106,5 +114,41 @@ describe('CostRealService', () => {
 
   it('should be created', () => {
     expect(service).toBeTruthy();
+  });
+});
+
+describe('Итог отчёта по трудозатратам', () => {
+  it('передаёт фильтр по должникам и использует итог из ответа API', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
+    });
+    const api = TestBed.inject(CostRealService);
+    const http = TestBed.inject(HttpTestingController);
+    const date = new Date(2026, 11, 2, 12);
+    const result = firstValueFrom(
+      api.getSubordinatesCostsReport({
+        period: { start: date, end: date },
+        users: [],
+        debtors: [41, 42],
+        units: [],
+      }),
+    );
+
+    const request = http.expectOne(({ url }) => url === '/api/v1/costs/slave');
+    expect(request.request.params.get('start')).toBe('2026-12-02');
+    expect(
+      JSON.parse(request.request.params.get('filterModel') ?? '{}'),
+    ).toEqual({
+      debtor_id: { filterType: 'set', values: ['41', '42'] },
+    });
+    const items = [{ id: 1, debtor_id: 41, minutes_costs: 30 }];
+    request.flush(items, { headers: { 'X-Report-Total-Minutes': '100' } });
+
+    await expect(result).resolves.toEqual({ items, totalMinutes: 100 });
+    http.verify();
   });
 });

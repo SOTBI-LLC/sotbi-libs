@@ -23,6 +23,7 @@ export class SubordinatesCostsStateModel {
   public items: CostReal[] = [];
   public filter: CostRealFilter | null = null;
   public count = 0;
+  public totalMinutes: number | null = null;
   public loading = false;
 }
 
@@ -31,6 +32,7 @@ export class SubordinatesCostsStateModel {
   defaults: {
     items: [],
     count: 0,
+    totalMinutes: null,
     loading: false,
     filter: {
       period: {
@@ -152,26 +154,37 @@ export class SubordinatesCostsState {
   }
 
   @Selector()
+  public static getReportHours(
+    state: SubordinatesCostsStateModel,
+  ): string | null {
+    return state.totalMinutes == null
+      ? null
+      : formatEventDuraton(state.totalMinutes);
+  }
+
+  @Selector()
   public static getCount(state: SubordinatesCostsStateModel) {
     return state.count;
   }
 
   @Action(FetchSubordinatesCosts, { cancelUncompleted: true })
   public fetchSubordinatesCosts(
-    { patchState, setState }: StateContext<SubordinatesCostsStateModel>,
-    { payload }: FetchSubordinatesCosts,
+    { patchState }: StateContext<SubordinatesCostsStateModel>,
+    { payload, filterModel }: FetchSubordinatesCosts,
   ) {
-    patchState({ loading: true, filter: payload });
-    return this.costsService.getSubordinatesCosts(payload).pipe(
-      tap((items) => {
-        setState(patch({ items, count: items.length, loading: false }));
-      }),
-      catchError((error) => {
-        console.error(error.message);
-        return throwError(() => error);
-      }),
-      finalize(() => patchState({ loading: false })),
-    );
+    patchState({ loading: true, filter: payload, totalMinutes: null });
+    return this.costsService
+      .getSubordinatesCostsReport(payload, filterModel)
+      .pipe(
+        tap(({ items, totalMinutes }) => {
+          patchState({ items, totalMinutes, count: items.length });
+        }),
+        catchError((error) => {
+          patchState({ items: [], count: 0, totalMinutes: null });
+          return throwError(() => error);
+        }),
+        finalize(() => patchState({ loading: false })),
+      );
   }
 
   @Action(SetSubordinatesFilter)

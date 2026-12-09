@@ -1,6 +1,6 @@
 {
   "name": "@sotbi/data-access",
-  "version": "0.4.1",
+  "version": "0.4.5",
   "publishConfig": {
     "registry": "https://npm.bazys.io",
     "access": "restricted"
@@ -11,8 +11,8 @@
     "directory": "data-access"
   },
   "peerDependencies": {
-    "@sotbi/models": "0.4.1",
-    "@sotbi/utils": "0.4.0",
+    "@sotbi/models": "0.4.5",
+    "@sotbi/utils": "0.4.5",
     "@angular/common": "^22.2.3",
     "@angular/core": "^22.2.3",
     "rxjs": "7.8.2",

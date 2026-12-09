@@ -187,6 +187,7 @@ export {
   ClearSelectedDebtor,
   DeleteDebtorItem,
   DeleteDebtorPolicy,
+  FetchDebtorChoices,
   FetchDebtors,
   FetchDebtorsPage,
   FetchProjectsAndDebtors,
@@ -614,3 +615,12 @@ export {
   type DashboardView,
 } from './lib/dashboard.actions';
 export { DashboardState } from './lib/dashboard.state';
+export {
+  LoadAccessAssignments,
+  LoadAccessEmployees,
+  LoadDebtorActions,
+  RevokeAccess,
+  SetAccessLevel,
+  TransferDebtor,
+} from './lib/debtor-access.actions';
+export { canManageAccess, DebtorAccessState } from './lib/debtor-access.state';
