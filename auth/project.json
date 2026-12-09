@@ -16,6 +16,7 @@
     "build": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "development",
       "options": {
         "project": "auth/ng-package.json",
         "tsConfig": "auth/tsconfig.lib.json"
@@ -27,16 +28,12 @@
         "development": {
           "tsConfig": "auth/tsconfig.lib.json"
         }
-      },
-      "defaultConfiguration": "development"
+      }
     },
     "nx-release-publish": {
       "options": {
         "packageRoot": "dist/{projectRoot}"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "test": {
       "outputs": [

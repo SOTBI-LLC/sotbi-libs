@@ -32,6 +32,7 @@
       "executor": "@nx/angular:package",
       "dependsOn": ["build-styles", "^build"],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "ui-ag-grid/ng-package.json",
         "tsConfig": "ui-ag-grid/tsconfig.lib.json"
@@ -41,16 +42,12 @@
           "tsConfig": "ui-ag-grid/tsconfig.lib.prod.json"
         },
         "development": {}
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "nx-release-publish": {
       "options": {
         "packageRoot": "dist/{projectRoot}"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "storybook-browser": {
       "executor": "@angular-devkit/build-angular:application",
@@ -132,18 +129,18 @@
     "stylelint": {
       "executor": "nx-stylelint:lint",
       "outputs": ["{options.outputFile}"],
+      "dependsOn": ["stylelint-shared"],
       "options": {
         "lintFilePatterns": ["ui-ag-grid/src/**/*.scss"]
-      },
-      "dependsOn": ["stylelint-shared"]
+      }
     },
     "stylelint-shared": {
       "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/stylelint-config/src/**/*.mjs"],
       "options": {
         "command": "stylelint \"ui-ag-grid/src/styles/*.css\" --config ui-ag-grid/styles.stylelint.config.mjs"
-      },
-      "cache": true,
-      "inputs": ["default", "{workspaceRoot}/stylelint-config/src/**/*.mjs"]
+      }
     }
   }
 }
