@@ -68,6 +68,7 @@
     "storybook": {
       "dependsOn": ["build-styles", "ui:build-styles"],
       "executor": "@storybook/angular:start-storybook",
+      "continuous": true,
       "options": {
         "port": 4401,
         "configDir": "ui-ag-grid/.storybook",
@@ -78,6 +79,10 @@
         "ci": {
           "quiet": true
         }
+      },
+      "readyWhen": {
+        "port": "{env.SBCONFIG_PORT ?? options.port ?? 9009}",
+        "host": "{env.SBCONFIG_HOSTNAME ?? options.host ?? localhost}"
       }
     },
     "build-storybook": {
