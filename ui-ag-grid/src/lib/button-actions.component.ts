@@ -1,17 +1,33 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { LucidePencil } from '@lucide/angular';
 import type { ICellRendererAngularComp } from 'ag-grid-angular';
 import type { ICellRendererParams } from 'ag-grid-community';
 
 interface ExtendedCellRendererParams extends ICellRendererParams {
+  onEdit?: (node: ICellRendererParams['node']) => void;
   onSave?: (node: ICellRendererParams['node']) => void;
   onCancel?: (node: ICellRendererParams['node']) => void;
   onDelete?: (node: ICellRendererParams['node']) => void;
+  editLabel?: string;
+  deleteLabel?: string;
   fieldAsIndicatorForSave?: string;
   requiredFields?: string[];
 }
 
 @Component({
+  imports: [LucidePencil],
   template: `
+    @if (params()?.onEdit) {
+      <button
+        type="button"
+        class="btn btn-icon btn-link btn-sm narrow"
+        [attr.aria-label]="params()?.editLabel ?? 'Редактировать'"
+        [title]="params()?.editLabel ?? 'Редактировать'"
+        (click)="onEdit()"
+      >
+        <svg lucidePencil [size]="16" aria-hidden="true"></svg>
+      </button>
+    }
     @if (showSave) {
       <button
         type="button"
@@ -63,7 +79,8 @@ interface ExtendedCellRendererParams extends ICellRendererParams {
       <button
         type="button"
         class="btn btn-icon btn-link btn-sm narrow"
-        aria-label="Удалить"
+        [attr.aria-label]="params()?.deleteLabel ?? 'Удалить'"
+        [attr.title]="params()?.deleteLabel"
         (click)="onDelete()"
       >
         <svg
@@ -85,7 +102,7 @@ interface ExtendedCellRendererParams extends ICellRendererParams {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ButtonActionsComponent implements ICellRendererAngularComp {
-  private params: ExtendedCellRendererParams | null = null;
+  protected readonly params = signal<ExtendedCellRendererParams | null>(null);
   protected showSave = false;
   protected showCancel = false;
   protected showDelete = false;
@@ -96,22 +113,28 @@ export class ButtonActionsComponent implements ICellRendererAngularComp {
   protected readonly canCancel = signal<boolean>(false);
 
   public agInit(params: ICellRendererParams): void {
-    this.params = params as ExtendedCellRendererParams;
-    this.showSave = !!this.params.onSave;
-    this.showCancel = !!this.params.onCancel;
-    this.showDelete = !!this.params.onDelete;
-    this.fieldAsIndicatorForSave = this.params.fieldAsIndicatorForSave || null;
-    this.requiredFields = this.params.requiredFields || [];
     this.refresh(params);
   }
 
+  protected onEdit() {
+    const params = this.params();
+    params?.onEdit?.(params.node);
+  }
+
   protected onSave() {
-    if (this.params?.onSave) {
-      return this.params.onSave(this.params.node);
-    }
+    const params = this.params();
+    return params?.onSave?.(params.node);
   }
 
   public refresh(params: ICellRendererParams) {
+    const actions = params as ExtendedCellRendererParams;
+    this.params.set(actions);
+    this.showSave = !!actions.onSave;
+    this.showCancel = !!actions.onCancel;
+    this.showDelete = !!actions.onDelete;
+    this.fieldAsIndicatorForSave = actions.fieldAsIndicatorForSave || null;
+    this.requiredFields = actions.requiredFields || [];
+
     this.canSave.set(true);
     for (const field of this.requiredFields) {
       if (!params.node?.data[field]) {
@@ -128,14 +151,12 @@ export class ButtonActionsComponent implements ICellRendererAngularComp {
   }
 
   protected onCancel() {
-    if (this.params?.onCancel) {
-      return this.params.onCancel(this.params.node);
-    }
+    const params = this.params();
+    return params?.onCancel?.(params.node);
   }
 
   protected onDelete() {
-    if (this.params?.onDelete) {
-      return this.params.onDelete(this.params.node);
-    }
+    const params = this.params();
+    return params?.onDelete?.(params.node);
   }
 }

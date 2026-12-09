@@ -17,4 +17,5 @@ export interface AccessEmployee {
 
 export interface AccessAssignment extends AccessEmployee {
   access_level: AccessLevel;
+  project_owner?: boolean;
 }
