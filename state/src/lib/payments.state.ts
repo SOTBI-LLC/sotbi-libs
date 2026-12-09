@@ -78,7 +78,7 @@ export class PaymentDocumentsState {
     return state.items;
   }
 
-  @Action(GetDebtorPayments)
+  @Action(GetDebtorPayments, { cancelUncompleted: true })
   public getDebtorPayments(
     { patchState }: StateContext<PaymentDocumentsStateModel>,
     { payload }: GetDebtorPayments,
@@ -88,6 +88,7 @@ export class PaymentDocumentsState {
         items: [],
         count: 0,
         selected: null,
+        loading: false,
       });
       return;
     }
@@ -104,7 +105,7 @@ export class PaymentDocumentsState {
           });
         }),
         catchError((err) => {
-          console.error(err);
+          patchState({ items: [], count: 0, selected: null });
           return throwError(() => err);
         }),
         finalize(() => {

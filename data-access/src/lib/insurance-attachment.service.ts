@@ -18,12 +18,23 @@ export class InsuranceAttachmentService extends CommonService<InsuranceAttachmen
     this.http = http;
   }
 
-  public deleteFile(file: string): Observable<void> {
-    return this.http.delete<void>('/api/upload/insurance', { body: { file } });
+  public deleteFile(file: string, debtorId?: number): Observable<void> {
+    return this.http.delete<void>(this.uploadPath(debtorId), {
+      body: { file },
+    });
   }
 
-  public upload(formData: FormData): Observable<UploadResult[]> {
-    return this.http.post<UploadResult[]>('/api/upload/insurance', formData);
+  public upload(
+    formData: FormData,
+    debtorId?: number,
+  ): Observable<UploadResult[]> {
+    return this.http.post<UploadResult[]>(this.uploadPath(debtorId), formData);
+  }
+
+  private uploadPath(debtorId?: number): string {
+    return debtorId
+      ? `/api/debtors/${debtorId}/insurance-uploads`
+      : '/api/upload/insurance';
   }
 
   public downloadAll(id: number): Observable<Blob> {

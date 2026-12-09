@@ -25,7 +25,7 @@
   #panel="ngAccordionPanel"
   [preserveContent]="true"
   class="nav-group-children"
-  [hidden]="!panel.visible()"
+  [hidden]="!isExpanded()"
 >
   <ng-template ngAccordionContent><ng-content /></ng-template>
 </div>

@@ -42,6 +42,7 @@
       "syncGenerators": ["@juristr/nx-tailwind-sync:source-directives"],
       "dependsOn": ["build-styles"],
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
       "options": {
         "project": "ui/ng-package.json",
         "tsConfig": "ui/tsconfig.lib.json"
@@ -51,16 +52,12 @@
           "tsConfig": "ui/tsconfig.lib.prod.json"
         },
         "development": {}
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "nx-release-publish": {
       "options": {
         "packageRoot": "dist/{projectRoot}"
       }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
     },
     "storybook-browser": {
       "executor": "@angular-devkit/build-angular:application",
@@ -77,6 +74,7 @@
     "storybook": {
       "dependsOn": ["build-styles"],
       "executor": "@storybook/angular:start-storybook",
+      "continuous": true,
       "options": {
         "port": 4400,
         "configDir": "ui/.storybook",
@@ -87,6 +85,10 @@
         "ci": {
           "quiet": true
         }
+      },
+      "readyWhen": {
+        "port": "{env.SBCONFIG_PORT ?? options.port ?? 9009}",
+        "host": "{env.SBCONFIG_HOSTNAME ?? options.host ?? localhost}"
       }
     },
     "build-storybook": {
@@ -106,21 +108,21 @@
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
       "outputs": [
         "{workspaceRoot}/coverage/{projectRoot}",
         "{workspaceRoot}/test-results"
       ],
+      "dependsOn": ["test-styles"],
       "options": {
-        "jestConfig": "{projectRoot}/jest.config.ts"
+        "cwd": ".",
+        "config": "ui/jest.config.ts"
       },
       "configurations": {
         "ci": {
           "ci": true,
-          "codeCoverage": true
+          "coverage": true
         }
-      },
-      "dependsOn": ["test-styles"]
+      }
     },
     "static-storybook": {
       "executor": "@nx/web:file-server",
@@ -139,10 +141,10 @@
     "stylelint": {
       "executor": "nx-stylelint:lint",
       "outputs": ["{options.outputFile}"],
+      "dependsOn": ["stylelint-shared"],
       "options": {
         "lintFilePatterns": ["ui/src/**/*.scss"]
-      },
-      "dependsOn": ["stylelint-shared"]
+      }
     },
     "test-styles": {
       "executor": "nx:run-commands",
@@ -154,11 +156,11 @@
     },
     "stylelint-shared": {
       "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "{workspaceRoot}/stylelint-config/src/**/*.mjs"],
       "options": {
         "command": "stylelint \"ui/src/styles/*.css\" --config ui/styles.stylelint.config.mjs"
-      },
-      "cache": true,
-      "inputs": ["default", "{workspaceRoot}/stylelint-config/src/**/*.mjs"]
+      }
     }
   }
 }

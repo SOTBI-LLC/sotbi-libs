@@ -88,3 +88,4 @@ export { WorkCategoryService } from './lib/work-category.service';
 export { AppraiserService } from './lib/appraiser.service';
 export { DashboardApi } from './lib/costs-dashboard.service';
 export { KEEP_FORBIDDEN_CONTEXT } from './lib/forbidden-context';
+export { DebtorAccessService } from './lib/debtor-access.service';

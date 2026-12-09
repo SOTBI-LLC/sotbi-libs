@@ -48,6 +48,28 @@
         "buildDepsTargetName": "build-deps",
         "watchDepsTargetName": "watch-deps"
       }
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": [
+        "auth/**/*",
+        "data-access/**/*",
+        "models/**/*",
+        "state/**/*",
+        "ui/**/*",
+        "ui-ag-grid/**/*",
+        "utils/**/*"
+      ]
     }
   ],
   "targetDefaults": {
@@ -70,5 +92,8 @@
     }
   },
   "analytics": false,
-  "neverConnectToCloud": true
+  "neverConnectToCloud": true,
+  "affected": {
+    "legacy": true
+  }
 }
