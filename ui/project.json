@@ -106,18 +106,18 @@
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
       "outputs": [
         "{workspaceRoot}/coverage/{projectRoot}",
         "{workspaceRoot}/test-results"
       ],
       "options": {
-        "jestConfig": "{projectRoot}/jest.config.ts"
+        "cwd": ".",
+        "config": "ui/jest.config.ts"
       },
       "configurations": {
         "ci": {
           "ci": true,
-          "codeCoverage": true
+          "coverage": true
         }
       },
       "dependsOn": ["test-styles"]

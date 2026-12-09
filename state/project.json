@@ -34,10 +34,10 @@
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "state/jest.config.ts"
+        "cwd": ".",
+        "config": "state/jest.config.ts"
       }
     },
     "lint": {

@@ -44,6 +44,9 @@ Thumbs.db
 
 .nx/cache
 .nx/workspace-data
+.nx/migrate-runs
+.nx/polygraph
+.claude/worktrees
 .cursor/rules/nx-rules.mdc
 .github/instructions/nx.instructions.md
 
@@ -51,11 +54,8 @@ Thumbs.db
 .npmrc
 .env
 
-.nx/polygraph
-.claude/worktrees
 .claude/settings.local.json
 .serena/
-
 
 storybook-static
 dist/storybook
@@ -67,4 +67,3 @@ dist/storybook-browser
 .mimosa
 .zcode
 .agents
-.nx/migrate-runs
