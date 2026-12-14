@@ -25,13 +25,7 @@ git pull origin main
 ```bash
 # Создать новую ветку от main
 git checkout main
-git checkout -b feature/short-description
-
-# Примеры имен веток:
-# feature/add-auth-interceptor
-# fix/login-validation
-# refactor/user-service
-# docs/update-readme
+git checkout -b BH-1930
 ```
 
 ### Шаг 2: Разработка с локальными проверками
@@ -109,10 +103,10 @@ git commit -m "feat: add user authentication service"
 
 ```bash
 # Отправить ветку на GitHub
-git push origin feature/short-description
+git push origin BH-1930
 
 # Если ветка уже существует и нужно обновить
-git push origin feature/short-description --force-with-lease
+git push origin BH-1930 --force-with-lease
 ```
 
 После push:
@@ -164,7 +158,7 @@ npx nx affected -t build --base=origin/main --head=HEAD
 # 4. Закоммитить исправления
 git add .
 git commit -m "fix: resolve linting errors"
-git push origin feature/short-description
+git push origin BH-1930
 
 # Проверки запустятся автоматически заново
 ```
@@ -215,7 +209,7 @@ npx nx show project auth --web
 
 ```bash
 # Обновить ветку от main
-git checkout feature/my-feature
+git checkout BH-1930
 git merge origin/main
 
 # Или rebase (для линейной истории)
@@ -297,15 +291,15 @@ git commit -m "test: add unit tests for user service"
 ```bash
 # Причина: Пытаетесь пушить в main напрямую
 # Решение: Создайте feature-ветку
-git checkout -b feature/my-changes
-git push origin feature/my-changes
+git checkout -b BH-1930
+git push origin BH-1930
 ```
 
 ### Проблема: Merge conflicts
 
 ```bash
 # Обновить от main
-git checkout feature/my-feature
+git checkout BH-1930
 git fetch origin
 git merge origin/main
 
@@ -313,7 +307,7 @@ git merge origin/main
 # После разрешения:
 git add .
 git commit -m "merge: resolve conflicts with main"
-git push origin feature/my-feature
+git push origin BH-1930
 ```
 
 ### Проблема: CI проходит локально, но падает в GitHub

@@ -72,7 +72,7 @@ yarn format
 
 ```bash
 # Create feature branch
-git checkout -b feature/my-feature
+git checkout -b BH-1930
 
 # Check affected projects
 npx nx show projects --affected
@@ -81,7 +81,7 @@ npx nx show projects --affected
 npx nx affected -t lint --fix
 
 # Push and create PR
-git push origin feature/my-feature
+git push origin BH-1930
 ```
 
 **Read the full workflow guide:** [Development Workflow](.github/DEVELOPMENT_WORKFLOW.md)
@@ -126,6 +126,8 @@ This workspace contains the following libraries:
 
 ## Documentation
 
+- [Проверка интерфейса общих компонентов](ui/README.md#проверка-интерфейса)
+- [Проверка таблиц и редакторов](ui-ag-grid/README.md#проверка-интерфейса-таблицы)
 - [Development Workflow](.github/DEVELOPMENT_WORKFLOW.md) - Complete development guide
 - [Branch Protection Setup](.github/BRANCH_PROTECTION.md) - GitHub configuration
 - [CI/CD Workflows](.github/workflows/README.md) - GitHub Actions documentation

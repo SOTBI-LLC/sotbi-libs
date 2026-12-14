@@ -51,6 +51,8 @@ The project uses GitHub Actions for automated checks on pull requests:
 
 ## Development Conventions
 
+For visible changes, use the [component review checklist](ui/README.md#проверка-интерфейса) and, for tables, the [grid scenarios](ui-ag-grid/README.md#проверка-интерфейса-таблицы). Check existing consumers before changing defaults. Keep domain requests and permissions in the consuming application.
+
 ### Coding Standards
 
 - **Strict TypeScript:**
@@ -72,7 +74,8 @@ The project uses GitHub Actions for automated checks on pull requests:
 
 ### Git Workflow
 
-- **Branching:** Use feature branches (`feature/my-feature`).
+- **Branching:** Name local and remote issue branches with the uppercase Jira key only (e.g. `BH-1930`). Reuse an existing branch for the issue.
+- **Versioning:** Bump only libraries whose shipped code changed. Documentation, tests and Storybook examples alone do not require a bump. Leave the root version, unrelated packages and dependency pins unchanged unless explicitly requested. Report any peer dependency conflicts separately.
 - **Commits:** Direct pushes to `main` are disabled. All changes must go through a Pull Request.
 - **PRs:** Must pass all CI checks and receive approval before merging.
 

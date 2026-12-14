@@ -43,6 +43,10 @@ export const Default: Story = {
   },
 };
 
+export const WithoutTitle: Story = {
+  args: { ...Default.args, title: '' },
+};
+
 export const WithoutClearButton: Story = {
   args: {
     ...Default.args,
