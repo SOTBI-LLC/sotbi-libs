@@ -74,7 +74,7 @@ For visible changes, use the [component review checklist](ui/README.md#пров�
 
 ### Git Workflow
 
-- **Branching:** Name local and remote issue branches with the uppercase Jira key only (e.g. `BH-1930`). Reuse an existing branch for the issue.
+- **Branching:** Use the uppercase Jira issue key as the entire local and remote branch name. Reuse an existing branch for the issue.
 - **Versioning:** Bump only libraries whose shipped code changed. Documentation, tests and Storybook examples alone do not require a bump. Leave the root version, unrelated packages and dependency pins unchanged unless explicitly requested. Report any peer dependency conflicts separately.
 - **Commits:** Direct pushes to `main` are disabled. All changes must go through a Pull Request.
 - **PRs:** Must pass all CI checks and receive approval before merging.

@@ -71,8 +71,8 @@ yarn format
 ### Working with Feature Branches
 
 ```bash
-# Create feature branch
-git checkout -b BH-1930
+# Replace <JIRA-KEY> with the uppercase issue key. Reuse the branch if it exists.
+git checkout -b "<JIRA-KEY>"
 
 # Check affected projects
 npx nx show projects --affected
@@ -81,7 +81,7 @@ npx nx show projects --affected
 npx nx affected -t lint --fix
 
 # Push and create PR
-git push origin BH-1930
+git push -u origin HEAD
 ```
 
 **Read the full workflow guide:** [Development Workflow](.github/DEVELOPMENT_WORKFLOW.md)
