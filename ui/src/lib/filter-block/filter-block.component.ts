@@ -9,9 +9,11 @@ import {
   selector: 'filter-block',
   template: `
     <div class="filter-block">
-      <div class="info-container top">
-        <h6 class="title">{{ title() }}</h6>
-      </div>
+      @if (title() && title().trim()) {
+        <div class="info-container top">
+          <h6 class="title">{{ title() }}</h6>
+        </div>
+      }
       <div class="filter-content wide">
         <ng-content></ng-content>
       </div>

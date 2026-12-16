@@ -20,18 +20,15 @@ git pull origin main
 
 ## Процесс разработки
 
-### Шаг 1: Создание feature-ветки
+### Шаг 1: Ветка задачи
+
+Вместо `<JIRA-KEY>` подставьте ключ задачи в верхнем регистре без префиксов и суффиксов. Если ветка уже существует, переключитесь на неё командой `git checkout "<JIRA-KEY>"`.
 
 ```bash
 # Создать новую ветку от main
 git checkout main
-git checkout -b feature/short-description
-
-# Примеры имен веток:
-# feature/add-auth-interceptor
-# fix/login-validation
-# refactor/user-service
-# docs/update-readme
+# Вместо <JIRA-KEY> укажите ключ задачи, например BH-1930
+git checkout -b "<JIRA-KEY>"
 ```
 
 ### Шаг 2: Разработка с локальными проверками
@@ -108,11 +105,11 @@ git commit -m "feat: add user authentication service"
 ### Шаг 4: Push и создание PR
 
 ```bash
-# Отправить ветку на GitHub
-git push origin feature/short-description
+# Первая отправка текущей ветки задачи
+git push -u origin HEAD
 
-# Если ветка уже существует и нужно обновить
-git push origin feature/short-description --force-with-lease
+# Последующие обновления этой ветки
+git push
 ```
 
 После push:
@@ -164,7 +161,7 @@ npx nx affected -t build --base=origin/main --head=HEAD
 # 4. Закоммитить исправления
 git add .
 git commit -m "fix: resolve linting errors"
-git push origin feature/short-description
+git push origin HEAD
 
 # Проверки запустятся автоматически заново
 ```
@@ -188,7 +185,7 @@ git push origin feature/short-description
    - **Rebase and merge** - линейная история
    - **Create a merge commit** - сохранить все коммиты
 3. Нажмите merge
-4. Удалите feature-ветку (автоматически предложится)
+4. Удалите ветку задачи после слияния
 
 ## Дополнительные команды
 
@@ -215,7 +212,8 @@ npx nx show project auth --web
 
 ```bash
 # Обновить ветку от main
-git checkout feature/my-feature
+git checkout "<JIRA-KEY>"
+git fetch origin
 git merge origin/main
 
 # Или rebase (для линейной истории)
@@ -296,16 +294,16 @@ git commit -m "test: add unit tests for user service"
 
 ```bash
 # Причина: Пытаетесь пушить в main напрямую
-# Решение: Создайте feature-ветку
-git checkout -b feature/my-changes
-git push origin feature/my-changes
+# Создайте ветку задачи и отправьте её на сервер
+git checkout -b "<JIRA-KEY>"
+git push -u origin HEAD
 ```
 
 ### Проблема: Merge conflicts
 
 ```bash
 # Обновить от main
-git checkout feature/my-feature
+git checkout "<JIRA-KEY>"
 git fetch origin
 git merge origin/main
 
@@ -313,7 +311,7 @@ git merge origin/main
 # После разрешения:
 git add .
 git commit -m "merge: resolve conflicts with main"
-git push origin feature/my-feature
+git push origin HEAD
 ```
 
 ### Проблема: CI проходит локально, но падает в GitHub
