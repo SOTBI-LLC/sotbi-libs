@@ -1,0 +1,48 @@
+@if (total(); as totalLabel) {
+  <div class="chart">
+    <div class="ring-chart__plot">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        @for (item of items(); track item.label; let index = $index) {
+          @if (item.fraction > 0) {
+            <circle
+              cx="50"
+              cy="50"
+              r="42"
+              pathLength="1"
+              fill="none"
+              stroke-width="12"
+              [attr.stroke]="item.color"
+              [attr.stroke-dasharray]="item.fraction + ' 1'"
+              [attr.stroke-dashoffset]="-offsets()[index]"
+            />
+          }
+        }
+      </svg>
+      <div class="total">
+        <strong>{{ totalLabel }}</strong
+        ><span>{{ totalCaption() }}</span>
+      </div>
+    </div>
+    <ul class="legend">
+      @for (item of items(); track item.label) {
+        <li>
+          <span
+            ><span
+              class="swatch"
+              [style.background-color]="item.color"
+              aria-hidden="true"
+            ></span>
+            {{ item.label }}
+            @if (item.caption) {
+              <small>{{ item.caption }}</small>
+            }
+          </span>
+          <span>{{ item.value }}</span>
+          <span>{{ item.percentage }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+} @else {
+  <p>{{ emptyMessage() }}</p>
+}

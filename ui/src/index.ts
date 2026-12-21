@@ -82,3 +82,5 @@ export * from './lib/shell/native-main-container.directive';
 export * from './lib/shell/native-nav-level.directive';
 
 export * from './lib/native-modal/native-modal.component';
+
+export { RingChartComponent, type RingChartItem } from './lib/ring-chart';
