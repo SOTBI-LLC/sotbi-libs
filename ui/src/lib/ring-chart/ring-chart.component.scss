@@ -1,0 +1,65 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  min-inline-size: 0;
+}
+.chart {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+.ring-chart__plot {
+  display: grid;
+  place-items: center;
+  inline-size: 9rem;
+  justify-self: center;
+}
+.ring-chart__plot > * {
+  grid-area: 1 / 1;
+}
+svg {
+  display: block;
+  inline-size: 100%;
+  transform: rotate(-90deg);
+}
+.total {
+  display: grid;
+  text-align: center;
+  max-inline-size: 75%;
+  overflow-wrap: anywhere;
+}
+.legend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 0.4rem 0.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-variant-numeric: tabular-nums;
+}
+li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+li > :first-child {
+  overflow-wrap: anywhere;
+}
+li > :not(:first-child) {
+  text-align: end;
+}
+.swatch {
+  display: inline-block;
+  inline-size: 0.6rem;
+  block-size: 0.6rem;
+  border-radius: 50%;
+}
+small {
+  display: block;
+}
+@container (width < 29rem) {
+  .chart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
